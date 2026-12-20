@@ -1,22 +1,28 @@
 # Hello World app
 
-A small browser app for learning the Git and hosting workflow. It currently runs entirely in the browser and does not store data.
+A small guestbook for learning the Git, database, and hosting workflow. The page is static; it sends requests to a hosted Supabase database.
 
-## Open it locally
+## Configure the database connection
 
-Open `index.html` in a browser. Type a name and select **Say hello**.
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run `database/setup.sql`.
+3. Copy `config.example.js` to `config.js`.
+4. Put the project URL and publishable key in `config.js`.
+5. Serve the folder locally (for example, run `python3 -m http.server 8000` from this folder and open `http://localhost:8000`).
+
+`config.js` is ignored by Git. The publishable key is designed for browser use, but the database's row security policies still decide what it can do. Never use a secret or service role key in this file.
 
 ## Files
 
 - `index.html` is the page structure.
 - `style.css` controls appearance.
-- `app.js` handles the button interaction.
+- `app.js` loads and saves guestbook messages.
+- `database/setup.sql` creates the table and public guestbook access policies.
 
 ## Next learning steps
 
-1. Make and review a small edit with Git.
+1. Connect the hosted database and learn what its access rules allow.
 2. Create a remote GitHub repository and push the project.
-3. Choose a database-backed feature, then add a hosted database and access rules.
-4. Publish the app and embed it in a Squarespace page.
+3. Publish the app and embed it in a Squarespace page.
 
-Do not put database passwords or privileged server keys in browser code.
+This open guestbook is for learning. Before using it with real users or sensitive data, add abuse protection and decide whether messages should be private or require sign-in.

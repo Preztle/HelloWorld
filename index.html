@@ -9,14 +9,20 @@
   <body>
     <main class="card">
       <p class="eyebrow">A first web app</p>
-      <h1 id="greeting">Hello, world!</h1>
-      <p>This is the small starting point. Next, we can add a database-backed feature.</p>
-      <label for="name">Your name</label>
-      <div class="row">
-        <input id="name" type="text" placeholder="Ada" autocomplete="given-name" />
-        <button id="greet" type="button">Say hello</button>
-      </div>
+      <h1>Hello, world!</h1>
+      <p>Leave a short message. Once connected to a database, messages will stay here after a refresh.</p>
+      <form id="message-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" maxlength="60" placeholder="Ada" autocomplete="given-name" required />
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" maxlength="500" rows="3" placeholder="Hello from the web!" required></textarea>
+        <button type="submit">Save message</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">Database setup is not connected yet.</p>
+      <h2>Guestbook</h2>
+      <ul id="messages" aria-live="polite"></ul>
     </main>
+    <script src="config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
