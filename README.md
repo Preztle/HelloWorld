@@ -5,7 +5,7 @@ A small guestbook for learning the Git, database, and hosting workflow. The page
 ## Configure the database connection
 
 1. Create a Supabase project.
-2. In the Supabase SQL Editor, run `database/setup.sql`.
+2. In the Supabase SQL Editor, run `database/setup.sql`. The same schema is kept as a versioned migration in `supabase/migrations/` so changes can later be deployed from Git.
 3. Copy `config.example.js` to `config.js`.
 4. Put the project URL and publishable key in `config.js`.
 5. Serve the folder locally (for example, run `python3 -m http.server 8000` from this folder and open `http://localhost:8000`).
